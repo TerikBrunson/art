@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terik Brunson Art</title>
+<meta name="claude:search" content="An art portfolio gallery. Visitors browse digital paintings of dogs and monsters, a four-page comic and a wall of pencil drawings, and open any piece full size. Bright blue, pale sky and yellow bands with hand-drawn lettering.">
+<meta name="description" content="Digital paintings, a comic and a pile of pencil drawings.">
+<style>
+@font-face{font-family:Grandstander;font-weight:100 900;font-display:swap;src:url(fonts/grandstander-latin.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-400-latin.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-700-latin.woff2) format("woff2")}
+:root{color-scheme:light;--blue:#2945b7;--deep:#16225f;--sky:#d9f0fa;--yolk:#ffd23f;--gap:clamp(10px,1.2vw,18px);--pad:clamp(16px,3.2vw,48px);--row:clamp(230px,27vw,430px);--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--blue) var(--sky)}
+body{margin:0;background:var(--blue);color:var(--deep);font:17px/1.5 Atkinson,system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--yolk);color:var(--deep)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:3px;box-shadow:0 0 0 3px var(--deep)}
+h1,h2{font-family:Grandstander,system-ui,sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(2.4rem,6vw,5rem)}
+img{display:block;width:100%;height:auto}
+
+.hero{color:#fff;display:grid;grid-template-columns:minmax(0,1fr) min(46vw,calc(max(620px,min(100svh,980px))*.677));height:min(100svh,980px);min-height:620px}
+.hero>div{padding:var(--pad);display:flex;flex-direction:column}
+.hero h1{font-size:clamp(2.7rem,min(6vw,11svh),6rem);margin-top:auto}
+.hero p{font-size:1.2rem;margin:1.2rem 0 auto;max-width:30ch}
+.name{font:800 1.3rem/1.2 Grandstander,system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:12px}
+nav a{background:var(--yolk);color:var(--deep);font-weight:700;text-decoration:none;padding:11px 20px;border-radius:99px;transition:background .25s var(--ease)}
+nav a:hover{background:#fff}
+.hero .piece{height:100%;min-height:0}
+.hero .piece span{display:none}
+.hero img{height:100%;object-fit:cover;object-position:50% 25%}
+
+section{padding:clamp(56px,8vw,120px) var(--pad)}
+section h2{margin-bottom:clamp(22px,3vw,44px)}
+#color{background:var(--sky)}
+#comic{background:var(--yolk)}
+#pencil{background:#fff}
+
+.piece{position:relative;display:block;text-decoration:none;overflow:hidden}
+.piece img{transition:transform .7s var(--ease)}
+.piece span{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:var(--deep);color:#fff;font:700 .95rem/1.25 Grandstander,system-ui,sans-serif;padding:9px 13px 6px;border-radius:9px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .35s var(--ease)}
+.piece:hover span,.piece:focus-visible span{opacity:1;transform:none}
+#color .piece:hover img,.hero .piece:hover img{transform:scale(1.025)}
+
+.rows{display:flex;flex-wrap:wrap;gap:var(--gap)}
+.rows .piece{flex:var(--r) 1 calc(var(--r)*var(--row));max-width:calc(var(--r)*var(--row)*1.55)}
+.rows.set{gap:var(--gap) 0;justify-content:space-between}
+.rows.set .piece{flex:none;max-width:none}
+
+.pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);align-items:start}
+#pencil{--row:clamp(210px,20vw,300px)}
+#pencil .rows{--gap:clamp(18px,2.6vw,40px)}
+#pencil .piece{overflow:visible}
+#pencil .piece span,.pages .piece span{position:static;display:block;max-width:none;background:none;color:var(--deep);padding:10px 0 0;opacity:1;transform:none}
+#pencil .piece:hover span,.pages .piece:hover span{text-decoration:underline;text-underline-offset:.2em}
+
+footer{color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:var(--pad);padding:clamp(48px,7vw,100px) var(--pad) 0}
+footer>div{padding-bottom:clamp(40px,6vw,90px)}
+footer p{margin:1rem 0 0}
+footer .piece{overflow:visible}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}
+.hero .top .contact{margin:0;font-size:1rem;max-width:none}
+.contact a{padding:6px 0}.contact a:hover{color:var(--yolk)}
+.contact{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:1.2rem}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--room);color:var(--fg);transition:background-color .6s var(--ease)}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog::backdrop{background:var(--deep)}
+.stage{overflow:auto;display:grid;place-items:center;padding:clamp(10px,2.4vw,32px);touch-action:pan-y pinch-zoom}
+.stage img{width:auto;max-width:100%;max-height:calc(100dvh - 76px - 2*clamp(10px,2.4vw,32px));cursor:zoom-in}
+.stage.big{display:block;touch-action:auto}
+.stage.big img{max-width:none;max-height:none;width:max(100%,min(1500px,var(--w)));margin:auto;cursor:zoom-out}
+.bar{display:flex;align-items:center;gap:8px;min-height:76px;padding:8px var(--pad)}
+.bar h2{font-size:clamp(1.05rem,2vw,1.6rem);line-height:1.1;letter-spacing:0;margin-right:auto;padding-top:.2em}
+.bar button{width:46px;height:46px;flex:none;border:2px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.bar button:hover{background:var(--yolk);color:var(--deep);border-color:var(--yolk)}
+.bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+@media(max-width:1000px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .hero{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
+ .hero .piece{order:-1;height:auto}
+ .hero h1{margin-top:1.4rem}.hero p{margin-bottom:1.6rem}
+ #color{--row:52vw}#pencil{--row:44vw}
+ footer{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media(hover:none){.hero .piece span,#color .piece span{opacity:1;transform:none;font-size:.82rem;left:6px;bottom:6px;padding:7px 10px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="canonical" href="https://terikbrunson.github.io/art/">
+<meta property="og:title" content="Terik Brunson Art">
+<meta property="og:url" content="https://terikbrunson.github.io/art/">
+<meta property="og:image" content="https://terikbrunson.github.io/art/img/gilly-s.webp">
+</head>
+<body>
+<header class="hero">
+ <div>
+  <div class="top"><span class="name">Terik Brunson Art</span><p class="contact"><a href="https://www.instagram.com/trocb/">@trocb on Instagram</a></p></div>
+  <h1>Dogs, monsters, and Steve with rocket boots.</h1>
+  <p>Digital paintings, a comic and a pile of pencil drawings.</p>
+  <nav aria-label="Sections"><a href="#color">Color</a><a href="#comic">Comic</a><a href="#pencil">Pencil</a></nav>
+ </div>
+ <a class="piece" id="p-gilly" href="img/gilly-l.webp" data-id="gilly" data-room="#2e4347" style="--r:0.6770"><img src="img/gilly-s.webp" srcset="img/gilly-s.webp 542w, img/gilly-l.webp 1354w" sizes="(max-width:700px) 92vw, 40vw" width="1354" height="2000" alt="Portrait of a small wide-eyed dog in a striped scarf against soft blue clouds of paint." fetchpriority="high" decoding="async"><span>Gilly</span></a>
+</header>
+<main>
+<section id="color"><h2>Color</h2><div class="rows">
+<a class="piece" id="p-genos" href="img/genos-l.webp" data-id="genos" data-room="#622b02" style="--r:1.4316"><img src="img/genos-s.webp" srcset="img/genos-s.webp 800w, img/genos-l.webp 2000w" sizes="(max-width:700px) 92vw, 40vw" width="2000" height="1397" alt="Blond cyborg hero with glowing yellow eyes charges an energy orb in his mechanical hand on an orange background." loading="lazy" decoding="async"><span>Genos</span></a>
+<a class="piece" id="p-backseat-plaid" href="img/backseat-plaid-l.webp" data-id="backseat-plaid" data-room="#403d3a" style="--r:1.4482"><img src="img/backseat-plaid-s.webp" srcset="img/backseat-plaid-s.webp 800w, img/backseat-plaid-l.webp 2000w" sizes="(max-width:700px) 92vw, 40vw" width="2000" height="1381" alt="Gray and black pet with a pink collar on a red plaid blanket beside a car window." loading="lazy" decoding="async"><span>Backseat plaid</span></a>
+<a class="piece" id="p-tea-party" href="img/tea-party-l.webp" data-id="tea-party" data-room="#4f382e" style="--r:0.6985"><img src="img/tea-party-s.webp" srcset="img/tea-party-s.webp 559w, img/tea-party-l.webp 1397w" sizes="(max-width:700px) 92vw, 40vw" width="1397" height="2000" alt="Squirtle and Wooper sit in a teacup wrapped in lit dynamite while Gyarados rises behind them." loading="lazy" decoding="async"><span>Tea party</span></a>
+<a class="piece" id="p-jungle-spear" href="img/jungle-spear-l.webp" data-id="jungle-spear" data-room="#453c31" style="--r:0.7655"><img src="img/jungle-spear-s.webp" srcset="img/jungle-spear-s.webp 612w, img/jungle-spear-l.webp 1531w" sizes="(max-width:700px) 92vw, 40vw" width="1531" height="2000" alt="Shirtless man with a red headband holds a spear in dense green jungle leaves." loading="lazy" decoding="async"><span>Jungle spear</span></a>
+<a class="piece" id="p-ooh" href="img/ooh-l.webp" data-id="ooh" data-room="#2f4153" style="--r:1.4316"><img src="img/ooh-s.webp" srcset="img/ooh-s.webp 800w, img/ooh-l.webp 2000w" sizes="(max-width:700px) 92vw, 40vw" width="2000" height="1397" alt="Heavyset man in maroon shorts plays a ukulele while sitting in blue water by a palm tree." loading="lazy" decoding="async"><span>Ooh</span></a>
+<a class="piece" id="p-saitama" href="img/saitama-l.webp" data-id="saitama" data-room="#443d2d" style="--r:1.6667"><img src="img/saitama-s.webp" srcset="img/saitama-s.webp 800w, img/saitama-l.webp 2000w" sizes="(max-width:700px) 92vw, 40vw" width="2000" height="1200" alt="Bald, stern hero in a white cape and red gloves against swirling yellow and gray brushstrokes." loading="lazy" decoding="async"><span>Saitama</span></a>
+<a class="piece" id="p-pika-vengers" href="img/pika-vengers-l.webp" data-id="pika-vengers" data-room="#5e2d2d" style="--r:1.1511"><img src="img/pika-vengers-s.webp" srcset="img/pika-vengers-s.webp 800w, img/pika-vengers-l.webp 1668w" sizes="(max-width:700px) 92vw, 40vw" width="1668" height="1449" alt="Pikachu dressed as Batman between a hammer-wielding Thor parody and Snorlax in a Spider-Man suit." loading="lazy" decoding="async"><span>Pika-Vengers</span></a>
+<a class="piece" id="p-i-heart-mom" href="img/i-heart-mom-l.webp" data-id="i-heart-mom" data-room="#553818" style="--r:1.5000"><img src="img/i-heart-mom-s.webp" srcset="img/i-heart-mom-s.webp 800w, img/i-heart-mom-l.webp 1800w" sizes="(max-width:700px) 92vw, 40vw" width="1800" height="1200" alt="Angry sandwich monster with red eyes and fangs on a plate, I heart Mom written on its arm." loading="lazy" decoding="async"><span>I heart Mom</span></a>
+<a class="piece" id="p-you-cant-carry-any-more-lobsters" href="img/you-cant-carry-any-more-lobsters-l.webp" data-id="you-cant-carry-any-more-lobsters" data-room="#191c28" style="--r:0.8010"><img src="img/you-cant-carry-any-more-lobsters-s.webp" srcset="img/you-cant-carry-any-more-lobsters-s.webp 641w, img/you-cant-carry-any-more-lobsters-l.webp 1602w" sizes="(max-width:700px) 92vw, 40vw" width="1602" height="2000" alt="Armored knight in a cave beside a parchment message that reads You can&#x27;t carry any more lobsters." loading="lazy" decoding="async"><span>You can&#x27;t carry any more lobsters</span></a>
+<a class="piece" id="p-poker-night" href="img/poker-night-l.webp" data-id="poker-night" data-room="#3e2a27" style="--r:1.0491"><img src="img/poker-night-s.webp" srcset="img/poker-night-s.webp 800w, img/poker-night-l.webp 1668w" sizes="(max-width:700px) 92vw, 40vw" width="1668" height="1590" alt="Pokémon-style characters play cards at a brown table, one holding cash and another flexing in sunglasses." loading="lazy" decoding="async"><span>Poker night</span></a>
+<a class="piece" id="p-beanie-hug" href="img/beanie-hug-l.webp" data-id="beanie-hug" data-room="#51343a" style="--r:0.6985"><img src="img/beanie-hug-s.webp" srcset="img/beanie-hug-s.webp 559w, img/beanie-hug-l.webp 1397w" sizes="(max-width:700px) 92vw, 40vw" width="1397" height="2000" alt="Woman in a pink beanie hugs a tan dog wearing a red scarf, with a pink heart." loading="lazy" decoding="async"><span>Beanie hug</span></a>
+<a class="piece" id="p-green-horns" href="img/green-horns-l.webp" data-id="green-horns" data-room="#603029" style="--r:1.4316"><img src="img/green-horns-s.webp" srcset="img/green-horns-s.webp 800w, img/green-horns-l.webp 2000w" sizes="(max-width:700px) 92vw, 40vw" width="2000" height="1397" alt="Green-faced horned villain with glowing red eyes and a black helmet on a rust background." loading="lazy" decoding="async"><span>Green horns</span></a>
+<a class="piece" id="p-sevens" href="img/sevens-l.webp" data-id="sevens" data-room="#732526" style="--r:1.4316"><img src="img/sevens-s.webp" srcset="img/sevens-s.webp 800w, img/sevens-l.webp 2000w" sizes="(max-width:700px) 92vw, 40vw" width="2000" height="1397" alt="Balding man in a green turtleneck sheds a tear beside a red slot machine showing 77." loading="lazy" decoding="async"><span>Sevens</span></a>
+<a class="piece" id="p-blanket-nap" href="img/blanket-nap-l.webp" data-id="blanket-nap" data-room="#3b3e44" style="--r:0.8000"><img src="img/blanket-nap-s.webp" srcset="img/blanket-nap-s.webp 640w, img/blanket-nap-l.webp 1440w" sizes="(max-width:700px) 92vw, 40vw" width="1440" height="1800" alt="Brown-haired woman holds a brown dog on a blanket, with blue paint splatter behind." loading="lazy" decoding="async"><span>Blanket nap</span></a>
+<a class="piece" id="p-backpack-day" href="img/backpack-day-l.webp" data-id="backpack-day" data-room="#18571c" style="--r:1.4950"><img src="img/backpack-day-s.webp" srcset="img/backpack-day-s.webp 800w, img/backpack-day-l.webp 1489w" sizes="(max-width:700px) 92vw, 40vw" width="1489" height="996" alt="Green cartoon dinosaur with floppy ears and an open mouth wears a red backpack on mottled pink." loading="lazy" decoding="async"><span>Backpack day</span></a>
+<a class="piece" id="p-big-mouth" href="img/big-mouth-l.webp" data-id="big-mouth" data-room="#060163" style="--r:1.4316"><img src="img/big-mouth-s.webp" srcset="img/big-mouth-s.webp 800w, img/big-mouth-l.webp 2000w" sizes="(max-width:700px) 92vw, 40vw" width="2000" height="1397" alt="Green swirling monster with googly eyes and a huge black mouth on deep blue." loading="lazy" decoding="async"><span>Big mouth</span></a>
+<a class="piece" id="p-curled-mustache" href="img/curled-mustache-l.webp" data-id="curled-mustache" data-room="#493937" style="--r:1.4316"><img src="img/curled-mustache-s.webp" srcset="img/curled-mustache-s.webp 800w, img/curled-mustache-l.webp 2000w" sizes="(max-width:700px) 92vw, 40vw" width="2000" height="1397" alt="Caricature of a man with swept-up auburn hair, curled mustache and hoop earring, one hand raised." loading="lazy" decoding="async"><span>Curled mustache</span></a>
+<a class="piece" id="p-table-fight" href="img/table-fight-l.webp" data-id="table-fight" data-room="#4f3b1a" style="--r:1.1307"><img src="img/table-fight-s.webp" srcset="img/table-fight-s.webp 800w, img/table-fight-l.webp 1808w" sizes="(max-width:700px) 92vw, 40vw" width="1808" height="1599" alt="Blue creature with a target-marked belly and boxing gloves fights a dark purple creature at a smoking table." loading="lazy" decoding="async"><span>Table fight</span></a>
+<a class="piece" id="p-gillymon" href="img/gillymon-l.webp" data-id="gillymon" data-room="#413d36" style="--r:0.6985"><img src="img/gillymon-s.webp" srcset="img/gillymon-s.webp 559w, img/gillymon-l.webp 1397w" sizes="(max-width:700px) 92vw, 40vw" width="1397" height="2000" alt="Trading card parody showing Gilly the dog on a beach, with attacks Love Bite and Widdle Wimpers." loading="lazy" decoding="async"><span>Gillymon</span></a>
+<a class="piece" id="p-small-canvas" href="img/small-canvas-l.webp" data-id="small-canvas" data-room="#473a35" style="--r:1.0000"><img src="img/small-canvas-s.webp" srcset="img/small-canvas-s.webp 800w, img/small-canvas-l.webp 2000w" sizes="(max-width:700px) 92vw, 40vw" width="2000" height="2000" alt="Acrylic painting of a fiery winged creature and a purple figure in a witch&#x27;s hat." loading="lazy" decoding="async"><span>Small canvas</span></a>
+<a class="piece" id="p-you-sure-about-that" href="img/you-sure-about-that-l.webp" data-id="you-sure-about-that" data-room="#3e3e3e" style="--r:0.6545"><img src="img/you-sure-about-that-s.webp" srcset="img/you-sure-about-that-s.webp 523w, img/you-sure-about-that-l.webp 1309w" sizes="(max-width:700px) 92vw, 40vw" width="1309" height="2000" alt="Cartoon of a bearded man and a red-haired woman under a thought bubble full of inside jokes." loading="lazy" decoding="async"><span>You sure about that?</span></a>
+</div></section>
+<section id="comic"><h2>The Chronicles of Awesome</h2><div class="pages">
+<a class="piece" id="p-cover-episode-1" href="img/cover-episode-1-l.webp" data-id="cover-episode-1" data-room="#3a3d4a" style="--r:0.6315"><img src="img/cover-episode-1-s.webp" srcset="img/cover-episode-1-s.webp 505w, img/cover-episode-1-l.webp 1263w" sizes="(max-width:700px) 92vw, 40vw" width="1263" height="2000" alt="Comic cover: T-Roc, a shaded bearded man, versus ScruffDawg the dog. The Chronicles of Awesome, Episode 1." loading="lazy" decoding="async"><span>Cover, episode 1</span></a>
+<a class="piece" id="p-in-the-beginning" href="img/in-the-beginning-l.webp" data-id="in-the-beginning" data-room="#171519" style="--r:0.6315"><img src="img/in-the-beginning-s.webp" srcset="img/in-the-beginning-s.webp 505w, img/in-the-beginning-l.webp 1263w" sizes="(max-width:700px) 92vw, 40vw" width="1263" height="2000" alt="Comic page introducing T-Roc, Scruff-Dawg and Beard Man, ending with Dead, or is he?" loading="lazy" decoding="async"><span>In the beginning</span></a>
+<a class="piece" id="p-flying-head-machine" href="img/flying-head-machine-l.webp" data-id="flying-head-machine" data-room="#1b1f2b" style="--r:0.6315"><img src="img/flying-head-machine-s.webp" srcset="img/flying-head-machine-s.webp 505w, img/flying-head-machine-l.webp 1263w" sizes="(max-width:700px) 92vw, 40vw" width="1263" height="2000" alt="Comic page: a cartoon decapitation, and a scientist who decides to build a flying head machine." loading="lazy" decoding="async"><span>Flying head machine</span></a>
+<a class="piece" id="p-two-weeks-later" href="img/two-weeks-later-l.webp" data-id="two-weeks-later" data-room="#121325" style="--r:0.6315"><img src="img/two-weeks-later-s.webp" srcset="img/two-weeks-later-s.webp 505w, img/two-weeks-later-l.webp 1263w" sizes="(max-width:700px) 92vw, 40vw" width="1263" height="2000" alt="Comic page: super healing, wolverine blades, the Beard Cave, and a hero who wakes up asking where he is." loading="lazy" decoding="async"><span>Two weeks later</span></a>
+</div></section>
+<section id="pencil"><h2>Pencil</h2><div class="rows">
+<a class="piece" id="p-steve-with-rocket-boots" href="img/steve-with-rocket-boots-l.webp" data-id="steve-with-rocket-boots" data-room="#ffffff" style="--r:0.5814"><img src="img/steve-with-rocket-boots-s.webp" width="350" height="602" alt="Wide-eyed man in a T-shirt blasting off in rocket boots." loading="lazy" decoding="async"><span>Steve! With rocket boots!</span></a>
+<a class="piece" id="p-steve-without-rocket-boots" href="img/steve-without-rocket-boots-l.webp" data-id="steve-without-rocket-boots" data-room="#ffffff" style="--r:0.6352"><img src="img/steve-without-rocket-boots-s.webp" width="383" height="603" alt="The same wide-eyed man in a shirt and tie, standing still." loading="lazy" decoding="async"><span>Steve! Without rocket boots!</span></a>
+<a class="piece" id="p-the-were-ninja" href="img/the-were-ninja-l.webp" data-id="the-were-ninja" data-room="#ffffff" style="--r:0.7351"><img src="img/the-were-ninja-s.webp" width="444" height="604" alt="Spiky wolf-headed warrior in armor, seen from behind." loading="lazy" decoding="async"><span>The were ninja</span></a>
+<a class="piece" id="p-aliens-are-nice" href="img/aliens-are-nice-l.webp" data-id="aliens-are-nice" data-room="#ffffff" style="--r:0.7704"><img src="img/aliens-are-nice-s.webp" width="463" height="601" alt="Hatted man says I&#x27;m gonna murder you to a big-eyed alien, who answers nice to meet ya." loading="lazy" decoding="async"><span>Aliens are nice</span></a>
+<a class="piece" id="p-da-robot" href="img/da-robot-l.webp" data-id="da-robot" data-room="#ffffff" style="--r:1.1932"><img src="img/da-robot-s.webp" width="599" height="502" alt="Robot in a top hat with a club, a cannon and a flamethrower for arms." loading="lazy" decoding="async"><span>Da Robot</span></a>
+<a class="piece" id="p-heh-heh-heh" href="img/heh-heh-heh-l.webp" data-id="heh-heh-heh" data-room="#ffffff" style="--r:0.8245"><img src="img/heh-heh-heh-s.webp" width="498" height="604" alt="Hovering creature with a bulbous head and wide, tattered wings." loading="lazy" decoding="async"><span>Heh, heh, heh</span></a>
+<a class="piece" id="p-the-whip-gun" href="img/the-whip-gun-l.webp" data-id="the-whip-gun" data-room="#ffffff" style="--r:0.8159"><img src="img/the-whip-gun-s.webp" width="492" height="603" alt="Poster for a pistol with a whip attached. Whip! Snap! Bang!" loading="lazy" decoding="async"><span>The Whip-Gun</span></a>
+<a class="piece" id="p-i-aint-no-monsta" href="img/i-aint-no-monsta-l.webp" data-id="i-aint-no-monsta" data-room="#ffffff" style="--r:0.8607"><img src="img/i-aint-no-monsta-s.webp" width="519" height="603" alt="Bucktoothed man in a hat and spiked collar with his hands raised." loading="lazy" decoding="async"><span>I ain&#x27;t no monsta</span></a>
+<a class="piece" id="p-tubes-and-roots" href="img/tubes-and-roots-l.webp" data-id="tubes-and-roots" data-room="#ffffff" style="--r:0.7682"><img src="img/tubes-and-roots-s.webp" width="464" height="604" alt="Abstract drawing of looping tubes, rings and branching roots." loading="lazy" decoding="async"><span>Tubes and roots</span></a>
+<a class="piece" id="p-hes-got-robot-arms" href="img/hes-got-robot-arms-l.webp" data-id="hes-got-robot-arms" data-room="#ffffff" style="--r:1.3122"><img src="img/hes-got-robot-arms-s.webp" width="601" height="458" alt="Bearded man with robot arms, one of them a flamethrower, with speech bubbles." loading="lazy" decoding="async"><span>He&#x27;s got robot arms!</span></a>
+<a class="piece" id="p-sneaker-wings" href="img/sneaker-wings-l.webp" data-id="sneaker-wings" data-room="#ffffff" style="--r:0.5423"><img src="img/sneaker-wings-s.webp" width="327" height="603" alt="Tall winged creature on spindly legs, wearing sneakers." loading="lazy" decoding="async"><span>Sneaker wings</span></a>
+<a class="piece" id="p-monkey-business" href="img/monkey-business-l.webp" data-id="monkey-business" data-room="#ffffff" style="--r:0.8203"><img src="img/monkey-business-s.webp" width="493" height="601" alt="Comic page with a monkey, a bald man in a suit and a man at a podium." loading="lazy" decoding="async"><span>Monkey business</span></a>
+<a class="piece" id="p-polish-sausage" href="img/polish-sausage-l.webp" data-id="polish-sausage" data-room="#ffffff" style="--r:0.7629"><img src="img/polish-sausage-s.webp" width="460" height="603" alt="Heavyset man in a bear-logo T-shirt daydreaming about sausage." loading="lazy" decoding="async"><span>Polish sausage</span></a>
+<a class="piece" id="p-throwing-knife" href="img/throwing-knife-l.webp" data-id="throwing-knife" data-room="#ffffff" style="--r:0.7844"><img src="img/throwing-knife-s.webp" width="473" height="603" alt="Swirl-headed creature beside a knife stuck in a stacked block." loading="lazy" decoding="async"><span>Throwing knife</span></a>
+<a class="piece" id="p-dripping-blade" href="img/dripping-blade-l.webp" data-id="dripping-blade" data-room="#ffffff" style="--r:0.7105"><img src="img/dripping-blade-s.webp" width="427" height="601" alt="Curved horned blade dripping into swirling flames." loading="lazy" decoding="async"><span>Dripping blade</span></a>
+<a class="piece" id="p-fat-man" href="img/fat-man-l.webp" data-id="fat-man" data-room="#ffffff" style="--r:1.2531"><img src="img/fat-man-s.webp" width="604" height="482" alt="Heavyset caped hero in a bat-style mask, pointing sideways." loading="lazy" decoding="async"><span>Fat Man!</span></a>
+<a class="piece" id="p-hawhaw" href="img/hawhaw-l.webp" data-id="hawhaw" data-room="#ffffff" style="--r:1.0272"><img src="img/hawhaw-s.webp" width="604" height="588" alt="Robot with a clawed hand and a flaming cannon arm." loading="lazy" decoding="async"><span>Hawhaw</span></a>
+<a class="piece" id="p-flyin-techno" href="img/flyin-techno-l.webp" data-id="flyin-techno" data-room="#ffffff" style="--r:1.4145"><img src="img/flyin-techno-s.webp" width="604" height="427" alt="Banded creature flying among musical notes." loading="lazy" decoding="async"><span>Flyin&#x27; techno</span></a>
+<a class="piece" id="p-spare-parts" href="img/spare-parts-l.webp" data-id="spare-parts" data-room="#ffffff" style="--r:0.7674"><img src="img/spare-parts-s.webp" width="462" height="602" alt="Robot with an antenna and a cannon, parts scattered nearby." loading="lazy" decoding="async"><span>Spare parts</span></a>
+<a class="piece" id="p-grumpy-gus" href="img/grumpy-gus-l.webp" data-id="grumpy-gus" data-room="#ffffff" style="--r:0.5977"><img src="img/grumpy-gus-s.webp" width="361" height="604" alt="Caricature of a smirking man with a large head." loading="lazy" decoding="async"><span>Grumpy Gus</span></a>
+<a class="piece" id="p-ripples" href="img/ripples-l.webp" data-id="ripples" data-room="#ffffff" style="--r:0.7704"><img src="img/ripples-s.webp" width="463" height="601" alt="Twisted vase form standing on rippling rings." loading="lazy" decoding="async"><span>Ripples</span></a>
+<a class="piece" id="p-twist" href="img/twist-l.webp" data-id="twist" data-room="#ffffff" style="--r:0.4992"><img src="img/twist-s.webp" width="301" height="603" alt="Tall twisted vase form with a ribbed base." loading="lazy" decoding="async"><span>Twist</span></a>
+<a class="piece" id="p-long-beak" href="img/long-beak-l.webp" data-id="long-beak" data-room="#ffffff" style="--r:1.1530"><img src="img/long-beak-s.webp" width="603" height="523" alt="Feathered flying creature with a long hooked beak and a clawed foot." loading="lazy" decoding="async"><span>Long beak</span></a>
+<a class="piece" id="p-the-ride" href="img/the-ride-l.webp" data-id="the-ride" data-room="#ffffff" style="--r:1.1777"><img src="img/the-ride-s.webp" width="603" height="512" alt="Striped circular structure with small figures around it." loading="lazy" decoding="async"><span>The ride</span></a>
+<a class="piece" id="p-im-gonna-eat-your-brains" href="img/im-gonna-eat-your-brains-l.webp" data-id="im-gonna-eat-your-brains" data-room="#ffffff" style="--r:0.6716"><img src="img/im-gonna-eat-your-brains-s.webp" width="405" height="603" alt="Bald man in profile with a grinning creature clinging to his shoulder." loading="lazy" decoding="async"><span>I&#x27;m gonna eat your brains</span></a>
+<a class="piece" id="p-bald-guy-with-a-beard-yay" href="img/bald-guy-with-a-beard-yay-l.webp" data-id="bald-guy-with-a-beard-yay" data-room="#ffffff" style="--r:1.4347"><img src="img/bald-guy-with-a-beard-yay-s.webp" width="604" height="421" alt="Framed drawing of a bald, bearded man with sunburst lines behind him." loading="lazy" decoding="async"><span>Bald guy with a beard! Yay!</span></a>
+<a class="piece" id="p-dont-get-mad-get-glad" href="img/dont-get-mad-get-glad-l.webp" data-id="dont-get-mad-get-glad" data-room="#ffffff" style="--r:0.9636"><img src="img/dont-get-mad-get-glad-s.webp" width="582" height="604" alt="Stern man in a shirt and tie at a microphone." loading="lazy" decoding="async"><span>Don&#x27;t get mad! Get glad!</span></a>
+<a class="piece" id="p-operate-yo-self" href="img/operate-yo-self-l.webp" data-id="operate-yo-self" data-room="#ffffff" style="--r:0.7993"><img src="img/operate-yo-self-s.webp" width="482" height="603" alt="Man in a suit and glasses with his hands in his pockets." loading="lazy" decoding="async"><span>Operate yo-self</span></a>
+<a class="piece" id="p-henry" href="img/henry-l.webp" data-id="henry" data-room="#ffffff" style="--r:0.4444"><img src="img/henry-s.webp" width="268" height="603" alt="Worried man in a dark T-shirt with his arms at his sides." loading="lazy" decoding="async"><span>Henry</span></a>
+<a class="piece" id="p-surfer" href="img/surfer-l.webp" data-id="surfer" data-room="#ffffff" style="--r:0.7678"><img src="img/surfer-s.webp" width="463" height="603" alt="Caricature of a man on a surfboard inside a curling wave." loading="lazy" decoding="async"><span>Surfer</span></a>
+<a class="piece" id="p-not-paying-attention" href="img/not-paying-attention-l.webp" data-id="not-paying-attention" data-room="#ffffff" style="--r:0.7579"><img src="img/not-paying-attention-s.webp" width="457" height="603" alt="Young man slumped in a chair, looking away from the board." loading="lazy" decoding="async"><span>Not paying attention</span></a>
+<a class="piece" id="p-some-thin-yo" href="img/some-thin-yo-l.webp" data-id="some-thin-yo" data-room="#ffffff" style="--r:0.9421"><img src="img/some-thin-yo-s.webp" width="569" height="604" alt="Long-haired figure in a long dress with raised fists." loading="lazy" decoding="async"><span>Some thin, yo!</span></a>
+<a class="piece" id="p-standing-man" href="img/standing-man-l.webp" data-id="standing-man" data-room="#ffffff" style="--r:0.4437"><img src="img/standing-man-s.webp" width="268" height="604" alt="Shaded drawing of a man in glasses." loading="lazy" decoding="async"><span>Standing man</span></a>
+</div></section>
+</main>
+<footer>
+ <div><h2>That’s the pile.</h2><p class="contact"><a href="https://www.instagram.com/trocb/">@trocb on Instagram</a></p><p><a href="#color">Back to the color work</a></p></div>
+ <a class="piece" id="p-spider-snorlax" href="img/spider-snorlax-l.webp" data-id="spider-snorlax" data-room="#7a2323" style="--r:1.1670"><img src="img/spider-snorlax-s.webp" srcset="img/spider-snorlax-s.webp 800w, img/spider-snorlax-l.webp 1544w" sizes="(max-width:700px) 92vw, 40vw" width="1544" height="1323" alt="Snorlax in a red and blue Spider-Man suit, sitting with arms spread wide." loading="lazy" decoding="async"><span>Spider-Snorlax</span></a>
+</footer>
+<dialog id="viewer" aria-labelledby="v-title">
+ <div class="stage"><img alt=""></div>
+ <div class="bar"><h2 id="v-title" aria-live="polite"></h2>
+  <button data-do="zoom" aria-label="Zoom" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 8v5M8 10.5h5"/></svg></button>
+  <button data-do="prev" aria-label="Previous piece"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button data-do="next" aria-label="Next piece"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-do="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ </div>
+</dialog>
+<script>
+{
+ const list=[...document.querySelectorAll('.piece')],box=document.getElementById('viewer'),stage=box.querySelector('.stage'),
+  pic=stage.querySelector('img'),title=document.getElementById('v-title'),zoomBtn=box.querySelector('[data-do=zoom]');
+ let at=0,sx=null,sy=0;
+ const zoom=on=>{stage.classList.toggle('big',on);zoomBtn.setAttribute('aria-pressed',on);if(on)stage.scrollTo((stage.scrollWidth-stage.clientWidth)/2,0)};
+ const show=i=>{
+  at=(i+list.length)%list.length;const a=list[at],t=a.querySelector('img');zoom(false);
+  box.style.setProperty('--room',a.dataset.room);box.style.setProperty('--fg',a.dataset.room==='#ffffff'?'#16225f':'#ffffff');
+  pic.style.setProperty('--w',t.getAttribute('width')+'px');
+  pic.width=t.getAttribute('width');pic.height=t.getAttribute('height');pic.src=a.href;pic.alt=t.alt;
+  title.textContent=a.querySelector('span').textContent;
+  new Image().src=list[(at+1)%list.length].href;
+  if(!box.open)box.showModal();
+  history.replaceState(null,'','#'+a.dataset.id);
+ };
+ const act={next:()=>show(at+1),prev:()=>show(at-1),close:()=>box.close(),zoom:()=>zoom(!stage.classList.contains('big'))};
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('.piece');
+  if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();show(list.indexOf(a))}
+ });
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)act[b.dataset.do]();else if(e.target===pic)act.zoom();else if(e.target===stage)box.close()});
+ box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')act.next();if(e.key==='ArrowLeft')act.prev()});
+ box.addEventListener('close',()=>{history.replaceState(null,'','#'+(list[at].closest('section')?.id||''));list[at].focus({preventScroll:true});list[at].scrollIntoView({block:'nearest'})});
+ stage.addEventListener('touchstart',e=>{sx=e.touches.length===1?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
+ stage.addEventListener('touchend',e=>{
+  if(sx===null||stage.classList.contains('big'))return;
+  const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy))show(at+(dx<0?1:-1));
+ });
+ // Pick row breaks so every row fills the width at close to the wanted height.
+ const rows=[...document.querySelectorAll('.rows')];
+ const lay=el=>{
+  const kids=[...el.children],W=el.clientWidth,cs=getComputedStyle(el),n=kids.length;el.classList.remove('set');const gap=parseFloat(cs.columnGap);
+  const probe=document.createElement('i');probe.style.cssText='position:absolute;height:var(--row)';el.append(probe);const H=probe.offsetHeight;probe.remove();
+  const ratio=kids.map(k=>+k.style.getPropertyValue('--r')),best=[0],from=[0],high=[0];
+  for(let j=1;j<=n;j++){best[j]=Infinity;let sum=0;
+   for(let i=j-1;i>=0;i--){sum+=ratio[i];const h=(W-gap*(j-i-1))/sum,cost=best[i]+Math.log(h/H)**2;
+    if(cost<best[j]){best[j]=cost;from[j]=i;high[j]=h}
+    if(h<H/3)break}}
+  for(let j=n;j>0;j=from[j])for(let i=from[j];i<j;i++)kids[i].style.width=Math.floor(ratio[i]*high[j]*10)/10+'px';
+  el.classList.add('set');
+ };
+ const relay=new ResizeObserver(es=>es.forEach(e=>{if(e.target._w!==e.contentRect.width){e.target._w=e.contentRect.width;lay(e.target)}}));
+ rows.forEach(el=>relay.observe(el));
+ const open=()=>{const i=list.findIndex(a=>'#'+a.dataset.id===location.hash);if(i>=0)show(i)};
+ addEventListener('hashchange',open);open();
+}
+</script>
+</body>
+</html>
